@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ur-Latn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deen aur Sehat - Concept Demo</title>
+<style>
+:root{--g:#0b6b47;--gd:#07432e;--gold:#c9a227;--bg:#f4f7f3;--c:#fff;--t:#16251e;--m:#5d6e65}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Nastaliq Urdu",sans-serif;background:var(--bg);color:var(--t);max-width:480px;margin:auto;padding-bottom:84px;line-height:1.45}
+header{background:linear-gradient(150deg,var(--g),var(--gd));color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px;border-bottom:4px solid var(--gold)}
+header small{opacity:.85}header h1{font-size:22px}
+.tag{display:inline-block;background:var(--gold);color:#222;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;margin-bottom:6px}
+.stats{display:flex;gap:8px;margin-top:14px}.stat{flex:1;background:#ffffff1f;border-radius:12px;padding:8px;text-align:center}.stat b{display:block;font-size:20px}
+main{padding:14px 16px}section{display:none}section.on{display:block}
+h2{font-size:16px;margin:14px 0 8px;color:var(--gd)}
+.card{background:var(--c);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+label.row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--g);flex:none}
+.row b{display:block;font-size:15px}.row span{font-size:13px;color:var(--m)}
+.fit{display:block;margin-top:4px;color:var(--g)!important;font-weight:600}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+button.alt{background:#e3eee8;color:var(--gd)}
+.big{font-size:52px;font-weight:800;text-align:center;color:var(--g)}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#fff;display:flex;border-top:1px solid #dde5df}
+nav button{flex:1;background:none;color:var(--m);border-radius:0;font-size:12px;padding:10px 2px 14px}
+nav button.on{color:var(--g);border-top:3px solid var(--gold)}nav i{display:block;font-style:normal;font-size:20px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--m)}.bars u{display:block;background:var(--g);border-radius:6px 6px 0 0;min-height:3px}
+ul{padding-left:18px;font-size:14px}.note{font-size:12px;color:var(--m);text-align:center;margin:8px}
+</style></head><body>
+<header>
+<span class="tag">CONCEPT DEMO · official app nahi</span>
+<h1>Deen aur Sehat</h1>
+<small>Dawat-e-Islami ke deeni kaam, sehat ke saath · <span id="date"></span></small>
+<div class="stats"><div class="stat"><b id="sDone">0</b>aaj mukammal</div><div class="stat"><b id="sStreak">0</b>din lagataar</div><div class="stat"><b id="sWalk">0</b>walk minute</div></div>
+</header>
+<main>
+<section id="today" class="on">
+<div class="card" style="text-align:center">Niyyat: <b>Mujhe apni aur saari duniya ke logon ki islah ki koshish karni hai, إِنْ شَاءَ اللّٰه</b></div>
+<h2>Aaj ka routine</h2><div id="daily"></div>
+<h2>Sehat ki aadatein</h2><div id="health"></div>
+<div class="card" style="text-align:center"><b>Paani</b><div class="big" id="water">0</div>glass aaj<div class="btns"><button id="wPlus">+ 1 glass</button><button class="alt" id="wMinus">− 1</button></div></div>
+</section>
+<section id="walk">
+<h2>Fajr Walk: jagayein aur chalein</h2>
+<div class="card"><div class="big" id="clock">00:00</div><div class="btns"><button id="start">Walk shuru karein</button><button class="alt" id="save">Save karein</button></div></div>
+<div class="card"><ul><li>Fajr se pehle narmi aur adab se jagayein, taake kisi ko takleef na ho.</li><li>Masjid paidal jayein. Aaram se shuru karein.</li><li>Andheray mein saathi ke saath jayein aur roshni wali jagah se guzrein.</li><li>Koi bemari ho to walk barhane se pehle doctor se mashwara karein.</li></ul></div>
+</section>
+<section id="kaam">
+<h2>12 Deeni Kaam + Fitness</h2>
+<p style="font-size:13px;color:var(--m)">Hafta war aur mahana kaamon par tick lagayein. Rozana wale "Aaj" tab mein hain.</p>
+<div id="all"></div>
+</section>
+<section id="report">
+<h2>Pichle 7 din (aap ka record)</h2>
+<div class="card"><div class="bars" id="bars"></div><p class="note">Har din ke mukammal kaam</p></div>
+<h2>Management ke liye: ye app kyun?</h2>
+<div class="card"><b>Maqsad</b><p style="font-size:14px">Deeni kaam ki targheeb aur saath mein sehat mand aadatein.</p></div>
+<div class="card"><b>Fawaid</b><ul><li>Naye logon ko 12 deeni kaam aasaan andaaz mein samajh aate hain</li><li>Zaati muhasaba: rozana tick aur streak</li><li>Youth ke liye fitness ek nayi kashish</li></ul></div>
+<div class="card"><b>Agla marhala (abhi demo mein nahi)</b><ul><li>Fajr alarm aur namaz ke auqaat</li><li>Automatic step counter</li><li>Urdu aur English version</li><li>Zimmadar ke liye karkardagi report, user ki ijazat se</li><li>Official manzoori aur IT department se rabta</li></ul></div>
+<div class="btns"><button class="alt" id="reset">Mera data saaf karein</button></div>
+</section>
+<p class="note">Aap ka record sirf isi phone par rehta hai. Amal Allah ki raza ke liye karein, points ke liye nahi.</p>
+</main>
+<nav>
+<button class="on" data-t="today"><i>🌅</i>Aaj</button><button data-t="walk"><i>🚶</i>Walk</button><button data-t="kaam"><i>🕌</i>12 Kaam</button><button data-t="report"><i>📊</i>Report</button>
+</nav>
+<script>
+const daily=[["d1","Fajr ke liye jagana","Sada-e-Madina","Gali mein paidal chalna"],["d2","Tafseer sunne sunane ka halqa","Fajr ke baad","Halqe ke baad halki stretching"],["d3","Dars","Masjid ya chowk dars","Dars ki jagah tak paidal jana"],["d4","Madrasa-tul-Madina Balighan","Durust Quran parhna","Pehle aur baad mein seedha baithne aur kamar ki warzish"]];
+const health=[["h1","Miswak","Sunnat, aur munh ki safai",""],["h2","Kam khana","Bhook rakh kar khana",""],["h3","Jaldi sona","Isha ke baad jaldi aaram, Fajr aasaan",""]];
+const weekly=[["w1","Hafta war Ijtima","","Paidal ya seerhiyon se jayein"],["w2","Hafta war Madani Muzakra","","Baithne se pehle aur baad 5 minute chalein"],["w3","Ilaqai Daura","Neki ki dawat","Ghar ghar paidal: behtareen walk"],["w4","Ek din Rah-e-Khuda mein","Yaum-e-Tateel","Gaon ya ilaqe mein paidal gasht"],["w5","Hafta war Risala Mutalia","","Har 20 minute baad aankhon ko aaram"]];
+const monthly=[["m1","Naik Amal","Rozana jaiza, har mah jama","Paani aur walk ka bhi jaiza"],["m2","3 din Madani Qafila","","Saada ghiza, paani aur paidal chalna"],["m3","Madani Courses","","Waqfe mein stretching"]];
+const $=id=>document.getElementById(id);
+const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+let db={};try{db=JSON.parse(localStorage.getItem("deensehat"))||{}}catch(e){}
+const day=(k=key(new Date()))=>db[k]||(db[k]={done:{},water:0,walk:0});
+const count=k=>db[k]?Object.values(db[k].done).filter(Boolean).length:0;
+function persist(){try{localStorage.setItem("deensehat",JSON.stringify(db))}catch(e){}}
+function card([id,t,s,f]){return `<div class="card"><label class="row"><input type="checkbox" data-id="${id}" ${day().done[id]?"checked":""}><div><b>${t}</b><span>${s}</span>${f?`<span class="fit">💪 ${f}</span>`:""}</div></label></div>`}
+function ago(i){const d=new Date();d.setDate(d.getDate()-i);return d}
+function render(){
+$("daily").innerHTML=daily.map(card).join("");$("health").innerHTML=health.map(card).join("");
+$("all").innerHTML="<h2>Rozana (4)</h2>"+daily.map(x=>`<div class="card row"><div><b>${x[1]}</b><span class="fit">💪 ${x[3]}</span></div></div>`).join("")+"<h2>Hafta war (5)</h2>"+weekly.map(card).join("")+"<h2>Mahana (3)</h2>"+monthly.map(card).join("");
+stats()}
+function stats(){
+$("sDone").textContent=count(key(new Date()));$("water").textContent=day().water;$("sWalk").textContent=Math.floor(day().walk/60);
+let s=0,i=count(key(new Date()))?0:1;while(count(key(ago(i)))){s++;i++}$("sStreak").textContent=s;
+const v=[6,5,4,3,2,1,0].map(n=>[ago(n),count(key(ago(n)))]),max=Math.max(1,...v.map(x=>x[1]));
+$("bars").innerHTML=v.map(([d,c])=>`<div>${c}<u style="height:${c/max*80}px"></u>${d.getDate()}/${d.getMonth()+1}</div>`).join("")}
+document.addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;day().done[id]=e.target.checked;persist();stats()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on");scrollTo(0,0)});
+$("wPlus").onclick=()=>{day().water++;persist();stats()};
+$("wMinus").onclick=()=>{day().water=Math.max(0,day().water-1);persist();stats()};
+let t0=null,acc=0,tick;const secs=()=>Math.floor(acc+(t0?(Date.now()-t0)/1000:0));
+const show=()=>{const s=secs();$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function pause(){if(t0){acc+=(Date.now()-t0)/1000;t0=null}clearInterval(tick)}
+$("start").onclick=e=>{if(t0){pause();e.target.textContent="Jari rakhein"}else{t0=Date.now();tick=setInterval(show,500);e.target.textContent="Rokein"}show()};
+$("save").onclick=()=>{pause();day().walk+=secs();acc=0;show();$("start").textContent="Walk shuru karein";persist();stats()};
+$("reset").onclick=()=>{if(confirm("Saara record mita dein?")){db={};persist();render()}};
+$("date").textContent=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+render();
+</script></body></html>
